@@ -35,26 +35,20 @@ Use these exercises to understand how an Express site works and inform your expl
 
 The tiny server doesn't actually serve out a page, but it does show how to get started with node and express. On a Raspberry Pi/Linux system, the  process is:
 
-1. Install Node.js and npm:
-
-    ```
-   sudo apt update
-   sudo apt install nodejs npm
-    ```
-2. Create a project and initialise it:
+1. Create a project and initialise it:
 
     ```
    mkdir myapp
    cd myapp
    npm init -y
     ```
-3. Install Express:
+2. Install Express:
 
     ```
    npm install express
     ```
 
-4. Use nano (or another text editor) to create app.js:
+3. Use nano (or another text editor) to create app.js:
 
     ```
    const express = require('express');
@@ -63,7 +57,7 @@ The tiny server doesn't actually serve out a page, but it does show how to get s
    app.listen(3000);
     ```
 
-5. Run it:
+4. Run it:
 
     ```
    node app.js

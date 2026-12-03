@@ -231,6 +231,6 @@ If you are working on the Pi using Visual Studio Code with the Remote - SSH exte
 
 ## What next?
 
-The database browser can only be used from the Pi, because it has no way of knowing who is using it. The picture servers have the same problem the other way round: anyone on your network can upload pictures to them. In the next section we'll add logins and sessions, so that a server knows who is using it, and only lets in the people (and cameras) that you trust.
+The database browser can only be used from the Pi, because it has no way of knowing who is using it. The picture servers have the same problem the other way round: anyone on your network can upload pictures to them. Before a server can find out who is using it, it needs a way to ask them. Next we'll find out how a server can [get information from a form](/doc/10%20Get%20information%20from%20a%20form.md), such as the username and password on a login page. Then we'll use it to add logins and sessions, so that a server knows who is using it, and only lets in the people (and cameras) that you trust.
 
 [home](/README.md)

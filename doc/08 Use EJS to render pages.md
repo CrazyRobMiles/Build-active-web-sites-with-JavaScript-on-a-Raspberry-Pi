@@ -53,7 +53,13 @@ cd code/express_server
 npm install
 ```
 
-As well as **express** and **mongoose**, this installs **ejs**, the EJS template engine.
+As well as **express** and **mongoose**, this installs **ejs**, the EJS template engine. EJS isn't part of Express, so it has its own entry in **package.json**. If you make your own Express project that uses EJS templates, you'll need to install it yourself, in the same way as the other libraries:
+
+```bash
+npm install ejs
+```
+
+You don't need to `require` EJS in your program. When you tell Express to use EJS (as you'll see in **server.js** below), Express loads the library for you.
 
 ## The schema
 
