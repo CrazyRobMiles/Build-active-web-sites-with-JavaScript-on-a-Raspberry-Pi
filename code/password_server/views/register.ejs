@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <%- include("partials/head", { title: "Register" }) %>
+</head>
+
+<body>
+    <h1>Register</h1>
+    <% if (message) { %>
+        <p><%= message %></p>
+    <% } %>
+    <form action="/register" method="POST">
+        <label for="register-username">Username:</label>
+        <input type="text" id="register-username" name="username" required>
+        <label for="register-password">Password:</label>
+        <input type="password" id="register-password" name="password" required>
+        <button type="submit">Register</button>
+    </form>
+    <p>Already registered? <a href="/login">Log in here</a>.</p>
+</body>
+
+</html>

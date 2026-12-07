@@ -5,6 +5,8 @@
 const express = require("express");
 const path = require("path");
 
+const login = require("./pages/login");
+
 const port = 3000;
 
 const app = express();
@@ -18,21 +20,8 @@ app.set("views", path.join(__dirname, "views"));
 // This middleware reads that text and puts the values into req.body
 app.use(express.urlencoded({ extended: false }));
 
-// Send the login page
-app.get("/", (req, res) => {
-    res.render("login");
-});
-
-// The form on the login page sends its contents here
-app.post("/login", (req, res) => {
-    const usernameInput = req.body.username;
-    const passwordInput = req.body.password;
-
-    console.log(`Username: ${usernameInput}`);
-    console.log(`Password: ${passwordInput}`);
-
-    res.send("Thank you. Look at the server console to see what you typed.");
-});
+// The login page is handled by its own router
+app.use("/login", login);
 
 app.listen(port);
 console.log(`Server listening on port ${port}`);

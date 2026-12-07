@@ -10,7 +10,7 @@ Writing your own styles is a good way to make a site look exactly how you want, 
 
 ## The application
 
-The finished application is in the **code/styled_form_server** folder. It is the form input server from the last howto, with a new version of **views/login.ejs**. The program in **server.js** is the same as before. You can install and run it in the same way:
+The finished application is in the **code/styled_form_server** folder. It is the [form input server](/doc/10%20Get%20information%20from%20a%20form.md), with a new version of **views/login.ejs**. The programs in **server.js** and **pages/login.js** are the same as before. You can install and run it in the same way:
 
 ```bash
 cd code/styled_form_server
@@ -18,7 +18,7 @@ npm install
 npm start
 ```
 
-Open **http://localhost:3000** to see the new login page. Then type a username and password and press **Login**, and you'll see that the form works in exactly the same way as before. Styles only change how a page looks, never what it does.
+Open **http://localhost:3000/login** to see the new login page. Then type a username and password and press **Login**, and you'll see that the form works in exactly the same way as before. Styles only change how a page looks, never what it does.
 
 ## The styled login page
 
@@ -40,12 +40,12 @@ This is the new **views/login.ejs**:
         <h1 class="mb-4">Login</h1>
         <form action="/login" method="POST">
             <div class="mb-3">
-                <label for="username" class="form-label">Username:</label>
-                <input type="text" id="username" name="username" required class="form-control">
+                <label for="login-username" class="form-label">Username:</label>
+                <input type="text" id="login-username" name="username" required class="form-control">
             </div>
             <div class="mb-3">
-                <label for="password" class="form-label">Password:</label>
-                <input type="password" id="password" name="password" required class="form-control">
+                <label for="login-password" class="form-label">Password:</label>
+                <input type="password" id="login-password" name="password" required class="form-control">
             </div>
             <button type="submit" class="btn btn-primary">Login</button>
         </form>
@@ -64,7 +64,7 @@ The two new lines in the `<head>` get the page ready for Bootstrap:
 * The `<link>` line tells the browser to load the Bootstrap style sheet. The address points to **jsDelivr**, a service that sends out copies of popular libraries for free. The **5.3.3** in the address is the version of Bootstrap, so the page always gets the same version, even when a new one comes out. The browser keeps a copy of the style sheet, so it doesn't have to load it again for every page.
 * The `<meta name="viewport" ...>` line tells a phone to show the page at its real size. Without it, a phone pretends to have a big screen and shrinks the page down, so the text is too small to read. Bootstrap needs this line to make pages look good on small screens.
 
-The browser loads the style sheet from the internet, not from your Pi. If the computer running the browser isn't connected to the internet, the page still works, but it looks like the plain page from the last howto. If you want your site to work without the internet, you can download **bootstrap.min.css**, put it in a **public** folder, and send it with `express.static`, in the same way as the Express server sends **site.css**.
+The browser loads the style sheet from the internet, not from your Pi. If the computer running the browser isn't connected to the internet, the page still works, but it looks like the plain page in the form input server. If you want your site to work without the internet, you can download **bootstrap.min.css**, put it in a **public** folder, and send it with `express.static`, in the same way as the Express server sends **site.css**.
 
 ### Group things with div
 
@@ -77,7 +77,7 @@ This page uses `<div>`s in two ways:
 
 ### Why is the plain page all on one line?
 
-Every browser has its own built-in styles, which it uses for any page that doesn't say otherwise. That's why a page with no styles at all still has big headings and blue links. The built-in styles make some elements, such as `<p>`, `<div>` and `<h1>`, start on a new line. Others, such as labels, boxes and buttons, sit next to each other along a line, like the words in a sentence. The plain page in the last howto only has labels, boxes and a button in its form, so they all sit along one line. To put each label and box on a line of its own, we need to put them inside an element that starts on a new line.
+Every browser has its own built-in styles, which it uses for any page that doesn't say otherwise. That's why a page with no styles at all still has big headings and blue links. The built-in styles make some elements, such as `<p>`, `<div>` and `<h1>`, start on a new line. Others, such as labels, boxes and buttons, sit next to each other along a line, like the words in a sentence. The plain page in the form input server only has labels, boxes and a button in its form, so they all sit along one line. To put each label and box on a line of its own, we need to put them inside an element that starts on a new line.
 
 ### Why a div and not a paragraph?
 
@@ -118,6 +118,6 @@ A button needs two classes. `btn` makes it look like a button, and a second clas
 
 ## What next?
 
-You now know how to get information from a form, and how to make a page look good. Next we'll put them together to add logins and sessions, so that a server knows who is using it, and only lets in the people (and cameras) that you trust.
+You now know how to get information from a form, store passwords safely, remember who has logged in, and make a page look good. The pages in the [password server](/doc/11%20Store%20passwords%20safely.md) and the [session servers](/doc/12%20Remember%20who%20has%20logged%20in.md) are as plain as the form input server was. Try putting on the style for them too. They use the same forms as the login page in this howto, and they all have a **views/partials/head.ejs** file, so you only need to add the Bootstrap lines once to give every page the style sheet.
 
 [home](/README.md)

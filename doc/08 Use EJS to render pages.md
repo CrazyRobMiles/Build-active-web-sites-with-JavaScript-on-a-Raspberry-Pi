@@ -85,6 +85,25 @@ You've used `require` before, to load libraries such as **express** and **mongoo
 
 Because the schema is only in one place, there is only one place to change if we want to store something new about a picture.
 
+## The settings
+
+The settings for the server are shared in the same way. This is **config.js**:
+
+```javascript
+const path = require("path");
+
+module.exports = {
+    port: 3000,
+    databaseUrl: process.env.DATABASE_URL,
+    // All the example servers share the pictures folder, as they share the database
+    picturesFolder: path.join(__dirname, "..", "pictures")
+};
+```
+
+The file puts an object holding the settings into `module.exports`. Any file that needs a setting loads the object with `require("./config")` (or `require("../config")` from the **pages** folder) and uses the setting it wants. **server.js** uses `config.port` when it starts the server, and the upload and picture routers both use `config.picturesFolder`, so they always agree about where the picture files are kept. If you want to move the pictures, or use a different port, you only have to change one line.
+
+The settings in **config.js** aren't secret, so it's fine for them to be in the code and on GitHub. The connection string is secret, so it isn't in the file. Instead, **config.js** reads it from the **DATABASE_URL** environment variable that you [set up earlier](/doc/05%20Use%20Mongoose.md#store-the-connection-string). The rest of the program doesn't need to know where a setting came from. It just uses `config.databaseUrl`. All the servers in the rest of this series have a **config.js** that works in the same way.
+
 ## The pages
 
 Each file in the **pages** folder holds a **router**. A router is a little piece of an Express application that looks after one part of the site. This is the router for the view page, in **pages/view.js**:
